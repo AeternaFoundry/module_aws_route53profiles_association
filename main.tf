@@ -6,5 +6,14 @@ resource "aws_route53profiles_association" "route53profiles_associations" {
   resource_id = each.value.resource_id
   region      = each.value.region
   tags        = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
